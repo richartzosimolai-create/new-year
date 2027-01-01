@@ -1,34 +1,195 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: Georgia, serif;
+    background: radial-gradient(ellipse at center, #17204b, #080b20 75%);
+    color: white;
+}
+
+#sky {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.small-title {
+    font-size: 18px;
+    letter-spacing: 6px;
+    color: #ffd9e8;
+    margin-bottom: 15px;
+}
+
+.year {
+    font-size: clamp(80px, 18vw, 170px);
+    font-weight: bold;
+    line-height: 1;
+    color: #fff;
+    text-shadow:
+        0 0 15px #ff8ac5,
+        0 0 40px #ff4fa3,
+        0 0 90px #ff2e93;
+}
+
+.heart {
+    font-size: 45px;
+    margin: 15px 0;
+    color: #ff75ae;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.subtitle {
+    font-size: clamp(16px, 3vw, 24px);
+    color: #ffe1ee;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+button {
+    padding: 14px 32px;
+    border: 1px solid #ff9cc9;
+    border-radius: 30px;
+    background: rgba(255, 100, 170, 0.18);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    backdrop-filter: blur(8px);
+}
+
+button:hover {
+    background: #ff6eaa;
+    box-shadow: 0 0 25px #ff6eaa;
+    transform: translateY(-3px);
+}
+
+#message {
+    display: none;
+    max-width: 520px;
+    margin-top: 25px;
+    padding: 22px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.25);
+    backdrop-filter: blur(12px);
+    font-size: 18px;
+    line-height: 1.8;
+    color: #ffe6f0;
+    animation: appear 0.8s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.footer {
+    margin-top: 35px;
+    font-size: 13px;
+    color: #b8c3ef;
+    letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="sky"></canvas>
+
+<div class="container">
+    <div class="small-title">A NEW BEGINNING</div>
+
+    <div class="year">2027</div>
+
+    <div class="heart">♥</div>
+
+    <div class="subtitle">
+        Happy New Year ❤️
+    </div>
+
+    <button onclick="showMessage()">
+        Open My Message ✨
+    </button>
+
+    <div id="message">
+        Happy New Year! ❤️<br>
+        I hope this year brings you happiness,
+        beautiful memories, and lots of reasons to smile.<br>
+        Thank you for being part of my life.
+        Let's make more wonderful memories together! ✨
+    </div>
+
+    <div class="footer">
+        MADE WITH LOVE · 2027
+    </div>
+</div>
+
 <script>
 function showMessage() {
     const message = document.getElementById("message");
+
     message.style.display =
         message.style.display === "block" ? "none" : "block";
 }
 
+// Fireworks system
 const canvas = document.getElementById("sky");
 const ctx = canvas.getContext("2d");
 
 let width, height;
+let rockets = [];
 let particles = [];
 let stars = [];
-let rockets = [];
 
 const colors = [
-    "#ff75b5",
-    "#ffb6d5",
-    "#ffd166",
-    "#ffffff",
-    "#bd8cff",
-    "#7edcff",
-    "#ff6688",
-    "#a5ffda",
-    "#f6a6ff"
+    "#ff75b5", "#ffb6d5", "#ffd166",
+    "#ffffff", "#bd8cff", "#7edcff",
+    "#ff6688", "#a5ffda", "#f6a6ff"
 ];
 
 function resize() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
     stars = [];
 
@@ -36,52 +197,48 @@ function resize() {
         stars.push({
             x: Math.random() * width,
             y: Math.random() * height,
-            size: Math.random() * 1.8 + 0.3,
+            size: Math.random() * 2,
             phase: Math.random() * 6
         });
     }
 }
 
-resize();
 window.addEventListener("resize", resize);
+resize();
 
-// Create a firework burst
 function explode(x, y, power = 1) {
     const color = colors[
         Math.floor(Math.random() * colors.length)
     ];
 
-    const count = Math.floor(100 * power);
+    const count = Math.floor(85 * power);
 
     for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
         const speed = (Math.random() * 5 + 1) * power;
 
         particles.push({
-            x,
-            y,
+            x, y,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed,
             alpha: 1,
-            decay: Math.random() * 0.008 + 0.006,
+            decay: Math.random() * 0.012 + 0.006,
             size: Math.random() * 2.5 + 1,
             color
         });
     }
 }
 
-// Launch rockets from different positions
 function launchRocket() {
     rockets.push({
         x: Math.random() * width,
         y: height + 10,
-        targetY: Math.random() * height * 0.85 + height * 0.05,
-        speed: Math.random() * 7 + 7,
+        targetY: Math.random() * height * 0.75 + height * 0.05,
+        speed: Math.random() * 6 + 7,
         color: colors[Math.floor(Math.random() * colors.length)]
     });
 }
 
-// Draw stars
 function drawStars() {
     stars.forEach(star => {
         star.phase += 0.035;
@@ -96,9 +253,10 @@ function drawStars() {
     });
 }
 
-// Draw rockets
 function drawRockets() {
-    rockets.forEach((rocket, index) => {
+    for (let i = rockets.length - 1; i >= 0; i--) {
+        const rocket = rockets[i];
+
         rocket.y -= rocket.speed;
 
         ctx.globalAlpha = 0.9;
@@ -112,16 +270,17 @@ function drawRockets() {
 
         if (rocket.y <= rocket.targetY) {
             explode(rocket.x, rocket.y, 1.2);
-            rockets.splice(index, 1);
+            rockets.splice(i, 1);
         }
-    });
+    }
 
     ctx.shadowBlur = 0;
 }
 
-// Draw fireworks
 function drawParticles() {
-    particles.forEach((p, index) => {
+    for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+
         p.x += p.vx;
         p.y += p.vy;
 
@@ -131,7 +290,12 @@ function drawParticles() {
 
         p.alpha -= p.decay;
 
-        ctx.globalAlpha = Math.max(0, p.alpha);
+        if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+        }
+
+        ctx.globalAlpha = p.alpha;
         ctx.fillStyle = p.color;
         ctx.shadowBlur = 12;
         ctx.shadowColor = p.color;
@@ -139,16 +303,11 @@ function drawParticles() {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fill();
-
-        if (p.alpha <= 0) {
-            particles.splice(index, 1);
-        }
-    });
+    }
 
     ctx.shadowBlur = 0;
 }
 
-// Animation
 function animate() {
     ctx.clearRect(0, 0, width, height);
 
@@ -163,40 +322,34 @@ function animate() {
 
 animate();
 
-// Continuous fireworks everywhere
+// Continuous fireworks
 setInterval(() => {
-    launchRocket();
-}, 180);
-
-// Multiple simultaneous fireworks
-setInterval(() => {
-    for (let i = 0; i < 4; i++) {
-        const x = Math.random() * width;
-        const y = Math.random() * height * 0.9;
-
-        explode(x, y, Math.random() * 0.65 + 0.65);
+    for (let i = 0; i < 3; i++) {
+        launchRocket();
     }
-}, 650);
+}, 450);
 
-// Extra large fireworks
+// Fireworks appearing across the screen
 setInterval(() => {
+    for (let i = 0; i < 3; i++) {
+        explode(
+            Math.random() * width,
+            Math.random() * height * 0.85,
+            Math.random() * 0.6 + 0.6
+        );
+    }
+}, 900);
+
+// Initial fireworks
+for (let i = 0; i < 15; i++) {
     explode(
         Math.random() * width,
         Math.random() * height * 0.85,
-        1.8
-    );
-}, 1500);
-
-// Initial fireworks everywhere
-for (let i = 0; i < 25; i++) {
-    explode(
-        Math.random() * width,
-        Math.random() * height * 0.9,
-        1.2
+        1
     );
 }
 
-// Click anywhere to create extra fireworks
+// Click anywhere to create fireworks
 document.addEventListener("click", e => {
     if (e.target.closest("button")) return;
 
@@ -209,3 +362,6 @@ document.addEventListener("click", e => {
     }
 });
 </script>
+
+</body>
+</html>
