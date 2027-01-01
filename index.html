@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy New Year 2027 ❤️</title>
+<title>For Someone Special ❤️</title>
 
 <style>
 * {
@@ -14,10 +14,10 @@
 }
 
 body {
-    font-family: 'Segoe UI', sans-serif;
-    background: #080b20;
+    background: #080711;
     color: white;
-    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    overflow-x: hidden;
     min-height: 100vh;
 }
 
@@ -26,106 +26,106 @@ canvas {
     inset: 0;
     width: 100%;
     height: 100%;
+    pointer-events: none;
     z-index: 0;
 }
 
-.container {
+section {
     position: relative;
     z-index: 2;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* INTRO */
+
+#intro {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     text-align: center;
     padding: 25px;
 }
 
-.small-title {
-    color: #ffb7d5;
+.intro-label {
     letter-spacing: 5px;
-    font-size: 13px;
-    margin-bottom: 20px;
-}
-
-h1 {
-    font-size: clamp(55px, 12vw, 105px);
-    background: linear-gradient(
-        90deg,
-        #ffb7d5,
-        #ffffff,
-        #ffd580
-    );
-    -webkit-background-clip: text;
-    color: transparent;
-    text-shadow: 0 0 30px #ff8db455;
-}
-
-.subtitle {
-    font-size: 19px;
-    color: #d9d9ed;
-    margin-top: 15px;
-}
-
-.heart {
-    font-size: 40px;
-    margin: 25px;
-    animation: heartbeat 1.5s infinite;
-}
-
-@keyframes heartbeat {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.2); }
-}
-
-button {
-    margin-top: 30px;
-    padding: 15px 32px;
-    border: 1px solid #ffb7d5;
-    border-radius: 30px;
-    background: #ffb7d5;
-    color: #251126;
-    font-size: 16px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-button:hover {
-    background: white;
-    transform: scale(1.06);
-    box-shadow: 0 0 25px #ffb7d5;
-}
-
-.message {
-    display: none;
-    max-width: 450px;
-    margin-top: 25px;
-    padding: 25px;
-    background: #ffffff12;
-    border: 1px solid #ffffff30;
-    border-radius: 18px;
-    backdrop-filter: blur(12px);
-    line-height: 1.8;
-    animation: appear 0.8s ease;
-}
-
-.message h2 {
-    color: #ffb7d5;
-    margin-bottom: 15px;
-}
-
-.message p {
-    color: #eeeeff;
-}
-
-.footer {
-    position: absolute;
-    bottom: 20px;
-    color: #9999b5;
+    color: #e9a9c5;
     font-size: 12px;
+    margin-bottom: 35px;
 }
 
-@keyframes appear {
+.envelope {
+    width: 190px;
+    height: 130px;
+    background: #d98eae;
+    position: relative;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 0 50px #e98bb755;
+    transition: .4s;
+}
+
+.envelope:hover {
+    transform: translateY(-8px) scale(1.04);
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 95px solid transparent;
+    border-right: 95px solid transparent;
+    border-top: 75px solid #f5bad0;
+    z-index: 3;
+}
+
+.envelope::after {
+    content: "♥";
+    position: absolute;
+    top: 68px;
+    left: 80px;
+    font-size: 30px;
+    color: #fff;
+    z-index: 4;
+}
+
+.intro-text {
+    margin-top: 40px;
+    color: #d8c8d8;
+    line-height: 1.8;
+}
+
+.intro-button {
+    margin-top: 25px;
+    border: 1px solid #e9a9c5;
+    color: #e9a9c5;
+    background: transparent;
+    padding: 13px 28px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.intro-button:hover {
+    background: #e9a9c5;
+    color: #080711;
+}
+
+/* MAIN */
+
+#main {
+    min-height: 100vh;
+    text-align: center;
+    padding: 80px 20px 50px;
+    animation: fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn {
     from {
         opacity: 0;
         transform: translateY(20px);
@@ -136,77 +136,319 @@ button:hover {
     }
 }
 
+.tag {
+    color: #e9a9c5;
+    letter-spacing: 6px;
+    font-size: 12px;
+}
+
+.year {
+    font-size: clamp(75px, 16vw, 145px);
+    font-weight: 800;
+    margin: 20px 0;
+    background: linear-gradient(
+        120deg,
+        #f4b5d0,
+        #ffffff,
+        #e8c77d
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 25px #e9a9c544);
+}
+
+.subtitle {
+    font-size: 17px;
+    color: #c9bdd0;
+    line-height: 1.8;
+}
+
+.heart {
+    font-size: 40px;
+    margin: 30px;
+    animation: beat 1.5s infinite;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.25); }
+}
+
+.primary-button {
+    padding: 15px 35px;
+    background: linear-gradient(120deg, #e9a9c5, #f4d0dc);
+    border: none;
+    border-radius: 30px;
+    color: #21101c;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.primary-button:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 25px #e9a9c5;
+}
+
+/* LETTER */
+
+.letter {
+    display: none;
+    width: min(90%, 520px);
+    margin: 50px auto;
+    padding: 35px;
+    text-align: left;
+    background: #ffffff0d;
+    border: 1px solid #e9a9c555;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    animation: fadeIn 1s ease;
+}
+
+.letter h2 {
+    color: #e9a9c5;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.letter p {
+    color: #eee0eb;
+    line-height: 2;
+    font-size: 15px;
+}
+
+.signature {
+    text-align: right;
+    color: #e9a9c5;
+    margin-top: 25px;
+}
+
+/* PHOTO */
+
+.memory {
+    margin: 80px auto 30px;
+    max-width: 800px;
+}
+
+.memory h2 {
+    color: #e9a9c5;
+    margin-bottom: 15px;
+}
+
+.memory p {
+    color: #aaa0b5;
+    margin-bottom: 25px;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.photo {
+    height: 190px;
+    background: #ffffff0b;
+    border: 1px dashed #e9a9c577;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #c9a8bd;
+    overflow: hidden;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.footer {
+    color: #82778c;
+    font-size: 12px;
+    margin-top: 70px;
+}
+
 @media(max-width: 500px) {
-    .subtitle { font-size: 15px; }
-    .message { font-size: 14px; }
+    .photo {
+        height: 140px;
+    }
+
+    .letter {
+        padding: 25px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<canvas id="fireworks"></canvas>
+<canvas id="canvas"></canvas>
 
-<div class="container">
+<!-- INTRO -->
+<section id="intro">
 
-    <div class="small-title">
-        A SPECIAL NEW YEAR
+    <div class="intro-label">
+        A LITTLE SURPRISE FOR YOU
     </div>
 
-    <h1>2027</h1>
+    <div class="envelope" onclick="openWebsite()"></div>
+
+    <div class="intro-text">
+        Someone has prepared something special for you...
+        <br>
+        Are you ready?
+    </div>
+
+    <button class="intro-button" onclick="openWebsite()">
+        Open Your Surprise ✨
+    </button>
+
+</section>
+
+
+<!-- MAIN -->
+<section id="main" class="hidden">
+
+    <div class="tag">
+        A NEW CHAPTER BEGINS
+    </div>
+
+    <div class="year">
+        2027
+    </div>
 
     <div class="subtitle">
-        A new year, new memories, and more beautiful moments.
+        New year. New memories.
+        <br>
+        More moments to remember.
     </div>
 
     <div class="heart">❤️</div>
 
-    <p>Happy New Year!</p>
-
-    <button onclick="showMessage()">
-        Open Your Surprise 💌
+    <button class="primary-button" onclick="openLetter()">
+        Read My Letter 💌
     </button>
 
-    <div class="message" id="message">
+    <!-- LETTER -->
+    <div class="letter" id="letter">
+
         <h2>To Someone Special ❤️</h2>
 
         <p>
             Happy New Year 2027!
             <br><br>
-            Thank you for being part of my 2026.
-            I'm grateful for all the little moments,
-            laughs, and memories we've shared.
+
+            Before this new year begins,
+            I just want to say how grateful
+            I am to have you in my life.
             <br><br>
-            I hope this new year brings you happiness,
-            success, good health, and countless reasons
-            to smile.
+
+            Thank you for all the laughs,
+            conversations, and little moments
+            that made my days better.
             <br><br>
-            Let's make more wonderful memories together.
+
+            I hope 2027 brings you happiness,
+            success, good health, and everything
+            you've been wishing for.
             <br><br>
-            <strong>With appreciation ❤️</strong>
+
+            No matter what this new year brings,
+            I hope we can keep creating
+            beautiful memories together.
+            <br><br>
+
+            Thank you for being you.
         </p>
+
+        <div class="signature">
+            With love ❤️
+            <br>
+            [Your Name]
+        </div>
+
     </div>
 
-</div>
+    <!-- MEMORIES -->
+    <div class="memory">
 
-<div class="footer">
-    Made with ❤️ · 2027
-</div>
+        <h2>Our Little Memories ✨</h2>
+
+        <p>
+            Some moments are too special to forget.
+        </p>
+
+        <div class="photo-grid">
+
+            <div class="photo">
+                <img src="photo1.jpg" alt="Our memory 1">
+            </div>
+
+            <div class="photo">
+                <img src="photo2.jpg" alt="Our memory 2">
+            </div>
+
+            <div class="photo">
+                <img src="photo3.jpg" alt="Our memory 3">
+            </div>
+
+            <div class="photo">
+                <img src="photo4.jpg" alt="Our memory 4">
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Made with ❤️ for 2027
+    </div>
+
+</section>
+
 
 <script>
-function showMessage() {
-    const message = document.getElementById("message");
 
-    if (message.style.display === "block") {
-        message.style.display = "none";
-    } else {
-        message.style.display = "block";
-    }
+// OPEN WEBSITE
+function openWebsite() {
+
+    document.getElementById("intro").classList.add("hidden");
+
+    document.getElementById("main").classList.remove("hidden");
+
+    createFirework();
+    createFirework();
+    createFirework();
 }
 
-// Fireworks animation
-const canvas = document.getElementById("fireworks");
+
+// OPEN LETTER
+function openLetter() {
+
+    const letter = document.getElementById("letter");
+
+    if (letter.style.display === "block") {
+        letter.style.display = "none";
+    } else {
+        letter.style.display = "block";
+
+        letter.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }
+
+}
+
+
+// FIREWORKS
+const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
+
+let particles = [];
 
 function resize() {
     canvas.width = window.innerWidth;
@@ -216,24 +458,24 @@ function resize() {
 resize();
 window.addEventListener("resize", resize);
 
-let particles = [];
-
 function createFirework() {
+
     const x = Math.random() * canvas.width;
-    const y = Math.random() * canvas.height * 0.55;
+    const y = Math.random() * canvas.height * 0.65;
 
     const colors = [
         "#ffb7d5",
         "#ffd580",
-        "#a9c8ff",
-        "#ffffff"
+        "#ffffff",
+        "#c5a4ff"
     ];
 
     const color = colors[
         Math.floor(Math.random() * colors.length)
     ];
 
-    for (let i = 0; i < 55; i++) {
+    for (let i = 0; i < 65; i++) {
+
         const angle = Math.random() * Math.PI * 2;
         const speed = Math.random() * 4 + 1;
 
@@ -245,15 +487,20 @@ function createFirework() {
             alpha: 1,
             color: color
         });
+
     }
+
 }
 
 function animate() {
+
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    particles.forEach((p, index) => {
+    particles.forEach((p, i) => {
+
         p.x += p.vx;
         p.y += p.vy;
+
         p.vy += 0.025;
         p.alpha -= 0.012;
 
@@ -265,16 +512,59 @@ function animate() {
         ctx.fill();
 
         if (p.alpha <= 0) {
-            particles.splice(index, 1);
+            particles.splice(i, 1);
         }
+
     });
 
     ctx.globalAlpha = 1;
+
     requestAnimationFrame(animate);
+
 }
 
-setInterval(createFirework, 1100);
 animate();
+
+setInterval(() => {
+
+    if (!document.getElementById("main").classList.contains("hidden")) {
+        createFirework();
+    }
+
+}, 1200);
+
+
+// CLICK HEART EFFECT
+document.addEventListener("click", function(e) {
+
+    if (e.target.closest("button") || e.target.closest(".envelope")) {
+        return;
+    }
+
+    const heart = document.createElement("div");
+
+    heart.innerHTML = "♥";
+
+    heart.style.position = "fixed";
+    heart.style.left = e.clientX + "px";
+    heart.style.top = e.clientY + "px";
+    heart.style.color = "#ff9fc8";
+    heart.style.fontSize = "25px";
+    heart.style.pointerEvents = "none";
+    heart.style.zIndex = "10";
+    heart.style.transition = "1s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.style.transform = "translateY(-80px)";
+        heart.style.opacity = "0";
+    }, 50);
+
+    setTimeout(() => heart.remove(), 1100);
+
+});
+
 </script>
 
 </body>
