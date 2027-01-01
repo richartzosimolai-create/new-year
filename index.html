@@ -15,7 +15,8 @@
 
 body {
     min-height: 100vh;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     font-family: Georgia, serif;
     background: radial-gradient(ellipse at center, #17204b, #080b20 75%);
     color: white;
@@ -38,7 +39,16 @@ body {
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 20px;
+    padding: 60px 20px;
+}
+
+#message {
+    display: none;
+    width: 100%;
+    max-width: 520px;
+    overflow-wrap: break-word;
+
+    /* 下面保留你原来的 CSS */
 }
 
 .small-title {
