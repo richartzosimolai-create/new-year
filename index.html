@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #080b20;
+    color: white;
+    overflow: hidden;
+    min-height: 100vh;
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.small-title {
+    color: #ffb7d5;
+    letter-spacing: 5px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(55px, 12vw, 105px);
+    background: linear-gradient(
+        90deg,
+        #ffb7d5,
+        #ffffff,
+        #ffd580
+    );
+    -webkit-background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 30px #ff8db455;
+}
+
+.subtitle {
+    font-size: 19px;
+    color: #d9d9ed;
+    margin-top: 15px;
+}
+
+.heart {
+    font-size: 40px;
+    margin: 25px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+button {
+    margin-top: 30px;
+    padding: 15px 32px;
+    border: 1px solid #ffb7d5;
+    border-radius: 30px;
+    background: #ffb7d5;
+    color: #251126;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: white;
+    transform: scale(1.06);
+    box-shadow: 0 0 25px #ffb7d5;
+}
+
+.message {
+    display: none;
+    max-width: 450px;
+    margin-top: 25px;
+    padding: 25px;
+    background: #ffffff12;
+    border: 1px solid #ffffff30;
+    border-radius: 18px;
+    backdrop-filter: blur(12px);
+    line-height: 1.8;
+    animation: appear 0.8s ease;
+}
+
+.message h2 {
+    color: #ffb7d5;
+    margin-bottom: 15px;
+}
+
+.message p {
+    color: #eeeeff;
+}
+
+.footer {
+    position: absolute;
+    bottom: 20px;
+    color: #9999b5;
+    font-size: 12px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 500px) {
+    .subtitle { font-size: 15px; }
+    .message { font-size: 14px; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+
+    <div class="small-title">
+        A SPECIAL NEW YEAR
+    </div>
+
+    <h1>2027</h1>
+
+    <div class="subtitle">
+        A new year, new memories, and more beautiful moments.
+    </div>
+
+    <div class="heart">❤️</div>
+
+    <p>Happy New Year!</p>
+
+    <button onclick="showMessage()">
+        Open Your Surprise 💌
+    </button>
+
+    <div class="message" id="message">
+        <h2>To Someone Special ❤️</h2>
+
+        <p>
+            Happy New Year 2027!
+            <br><br>
+            Thank you for being part of my 2026.
+            I'm grateful for all the little moments,
+            laughs, and memories we've shared.
+            <br><br>
+            I hope this new year brings you happiness,
+            success, good health, and countless reasons
+            to smile.
+            <br><br>
+            Let's make more wonderful memories together.
+            <br><br>
+            <strong>With appreciation ❤️</strong>
+        </p>
+    </div>
+
+</div>
+
+<div class="footer">
+    Made with ❤️ · 2027
+</div>
+
+<script>
+function showMessage() {
+    const message = document.getElementById("message");
+
+    if (message.style.display === "block") {
+        message.style.display = "none";
+    } else {
+        message.style.display = "block";
+    }
+}
+
+// Fireworks animation
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+resize();
+window.addEventListener("resize", resize);
+
+let particles = [];
+
+function createFirework() {
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height * 0.55;
+
+    const colors = [
+        "#ffb7d5",
+        "#ffd580",
+        "#a9c8ff",
+        "#ffffff"
+    ];
+
+    const color = colors[
+        Math.floor(Math.random() * colors.length)
+    ];
+
+    for (let i = 0; i < 55; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 4 + 1;
+
+        particles.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            color: color
+        });
+    }
+}
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach((p, index) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.025;
+        p.alpha -= 0.012;
+
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.fillStyle = p.color;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p.alpha <= 0) {
+            particles.splice(index, 1);
+        }
+    });
+
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(animate);
+}
+
+setInterval(createFirework, 1100);
+animate();
+</script>
+
+</body>
+</html>
